@@ -1,7 +1,7 @@
 {
   "name": "express-hooked",
   "version": "1.0.0",
-  "description": "Sistema de hooks para Express con soporte para filtros y acciones",
+  "description": "Hooks system for Express with support for filters and actions",
   "main": "express-hooked.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"

@@ -1,44 +1,40 @@
 # Express-Hooked
 
-Express-Hooked es una extensión para Express.js que proporciona un sistema de hooks y filtros para extender la funcionalidad de Express. Esta extensión permite ejecutar callbacks en diferentes puntos del ciclo de vida de las solicitudes, ofreciendo una manera flexible de extender la funcionalidad de Express.
+Express-Hooked is a powerful extension for Express.js that brings a comprehensive hooks and filters system to your applications. Inspired by WordPress hooks system, it allows developers to extend functionality at various points in the request lifecycle without modifying core code.
 
-Repositorio: https://gitlab.com/bytedogssyndicate1/express-hooked
+## Why Choose Express-Hooked?
 
-## Instalación
+- **Flexible Architecture**: Hook into request processing at multiple stages
+- **Non-Intrusive**: Extend functionality without modifying existing code
+- **Priority System**: Control execution order with priority levels
+- **Namespace Support**: Organize hooks with namespaces for better maintainability
+- **Easy Integration**: Simple setup with minimal configuration
 
-Para usar Express-Hooked, simplemente copia los archivos al directorio adecuado en tu proyecto y requiere el módulo:
+## Installation
 
-```javascript
-const ExpressHooked = require('./expressed/hooked/express-hooked');
+```bash
+npm install express-hooked
 ```
 
-## Uso Básico
-
-### Inicialización
+## Quick Start
 
 ```javascript
 const express = require('express');
-const ExpressHooked = require('./expressed/hooked/express-hooked');
+const ExpressHooked = require('express-hooked');
 
 const app = express();
+const port = 3000;
+
+// Initialize ExpressHooked
 const expressHooks = new ExpressHooked(app);
 
-// Iniciar la integración de hooks
-expressHooks.init();
-```
-
-### Registro de Hooks
-
-Puedes registrar acciones (acciones que no modifican datos) y filtros (funciones que modifican datos):
-
-```javascript
-// Registrar una acción
+// Register an action hook
 expressHooks.addAction('request_started', (req, res, next) => {
-  console.log(`Solicitud recibida: ${req.method} ${req.url}`);
+  console.log(`Request received: ${req.method} ${req.url}`);
   next();
 });
 
-// Registrar un filtro
+// Register a filter hook
 expressHooks.addFilter('modify_response_data', (data) => {
   return {
     ...data,
@@ -46,79 +42,82 @@ expressHooks.addFilter('modify_response_data', (data) => {
     timestamp: new Date().toISOString()
   };
 });
-```
 
-### Hooks Predefinidos
-
-El sistema viene con varios hooks predefinidos que se disparan en diferentes momentos del ciclo de vida de las solicitudes:
-
-- `request_started`: Se dispara al inicio de cada solicitud
-- `request_processed`: Se dispara después de procesar la solicitud
-- `response_sent`: Se dispara después de enviar la respuesta
-- `error_occurred`: Se dispara cuando ocurre un error
-
-### Hooks Específicos por Ruta
-
-También puedes registrar hooks específicos para rutas particulares:
-
-```javascript
-// Registrar un hook antes de procesar una ruta específica
-expressHooks.addRouteHook('/api/users', 'before', (req, res, next) => {
-  console.log('Antes de procesar /api/users');
-  next();
-});
-
-// Registrar un hook después de procesar una ruta específica
-expressHooks.addRouteHook('/api/users', 'after', (req, res, data) => {
-  console.log('Después de procesar /api/users');
-});
-```
-
-### Uso en Rutas
-
-Para aplicar filtros a los datos de respuesta:
-
-```javascript
+// Example route using filters
 app.get('/', (req, res) => {
-  let responseData = { message: 'Hola Mundo!' };
+  let responseData = { message: 'Hello World!' };
   responseData = expressHooks.applyFilters('modify_response_data', responseData);
   
   res.json(responseData);
 });
+
+// Initialize hooks integration
+expressHooks.init();
+
+app.listen(port, () => {
+  console.log(`Server running at http://localhost:${port}`);
+});
 ```
 
-## API
+## Key Features
 
-### Constructor
+### Actions
+Actions allow you to execute code at specific points without modifying data:
 
-`new ExpressHooked(app)` - Crea una nueva instancia del sistema de hooks para Express, asociándolo con la aplicación Express especificada.
+```javascript
+expressHooks.addAction('request_started', (req, res, next) => {
+  // Do something when request starts
+  next();
+});
+```
 
-### Métodos
+### Filters
+Filters allow you to modify data flowing through your application:
 
-#### `init()`
-Inicia la integración con Express, añadiendo los middlewares necesarios para disparar los hooks en los puntos apropiados del ciclo de vida de las solicitudes.
+```javascript
+expressHooks.addFilter('modify_response_data', (data) => {
+  // Modify and return the data
+  return { ...data, customField: 'value' };
+});
+```
 
-#### `addAction(hookName, callback, priority, acceptedArgs, identifier)`
-Registra una acción que se ejecutará cuando se dispare el hook especificado.
+### Priority System
+Control execution order with priority levels (lower numbers execute first):
 
-#### `addFilter(hookName, callback, priority, acceptedArgs, identifier)`
-Registra un filtro que puede modificar datos cuando se dispare el hook especificado.
+```javascript
+// This executes first (higher priority)
+expressHooks.addAction('request_started', callback, 5);
 
-#### `doAction(hookName, ...args)`
-Dispara una acción específica, ejecutando todos los callbacks registrados para ese hook.
+// This executes later (lower priority)  
+expressHooks.addAction('request_started', callback, 15);
+```
 
-#### `applyFilters(hookName, value, ...additionalArgs)`
-Aplica un filtro específico, pasando un valor a través de todos los callbacks registrados para ese hook.
+### Namespaces
+Organize your hooks with namespaces:
 
-#### `addRouteHook(route, hookType, callback, priority, acceptedArgs, identifier)`
-Registra un hook específico para una ruta particular. `hookType` puede ser `'before'` o `'after'`.
+```javascript
+// Register hook with namespace
+expressHooks.addAction('myplugin::before_request', callback);
 
-#### `addRouteMiddleware(method, route, ...middlewares)`
-Agrega middlewares específicos para una ruta y método HTTP particular.
+// Execute namespaced hook
+expressHooks.doAction('myplugin::before_request', req, res);
+```
 
-#### `extendExpressMethod(methodName, wrapperFn)`
-Extiende un método de Express con funcionalidad adicional.
+## Use Cases
 
-## Licencia
+- **Authentication & Authorization**: Hook into request processing to validate credentials
+- **Logging & Analytics**: Track requests, responses, and performance metrics
+- **Caching**: Implement caching strategies at different levels
+- **API Transformation**: Modify API responses before sending to clients
+- **Error Handling**: Centralized error handling with custom logic
+- **Rate Limiting**: Implement rate limiting based on custom criteria
+
+## Contributing
+
+We welcome contributions! Please see our contributing guidelines for more information.
+
+## License
 
 Apache 2.0
+
+Repository: https://gitlab.com/bytedogssyndicate1/express-hooked

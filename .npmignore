@@ -1,0 +1,51 @@
+# Ignore test files
+test/
+tests/
+
+# Ignore documentation files that are not needed in the package
+docs/
+documentation/
+
+# Ignore editor and IDE configuration files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore OS generated files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+desktop.ini
+
+# Ignore log files
+*.log
+
+# Ignore temporary files
+tmp/
+temp/
+*.tmp
+
+# Ignore backup files
+*~
+
+# Ignore example files if they are not needed in the published package
+example.js
+examples/
+
+# Ignore git-specific files
+.git/
+.gitignore
+
+# Ignore npm-specific files that are not needed
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Ignore configuration files specific to development
+config/
+dev-config/
+
+# Ignore any local configuration files
+local.config.js
