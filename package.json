@@ -1,0 +1,30 @@
+{
+  "name": "express-hooked",
+  "version": "1.0.0",
+  "description": "Sistema de hooks para Express con soporte para filtros y acciones",
+  "main": "express-hooked.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "express",
+    "hooks",
+    "middleware",
+    "plugin",
+    "filters",
+    "actions"
+  ],
+  "author": "Benjamin Sanchez Cardenas",
+  "license": "Apache-2.0",
+  "peerDependencies": {
+    "express": "^4.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitlab.com/bytedogssyndicate1/express-hooked.git"
+  },
+  "bugs": {
+    "url": "https://gitlab.com/bytedogssyndicate1/express-hooked/issues"
+  },
+  "homepage": "https://gitlab.com/bytedogssyndicate1/express-hooked#readme"
+}
